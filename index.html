@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090612">
+  <title>WHO'S #1 NOW? GTA 6 PC PORT RACE LIVE 24/7 | KAZUTO KIRIGAYA</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            bgBase: 'var(--bg-base)',
+            cardDark: 'var(--card-dark)',
+            cardElevated: 'var(--card-elevated)',
+            borderSubtle: 'var(--border-subtle)',
+            goldRank: 'var(--gold-accent)',
+            tealRank: 'var(--teal-accent)',
+            purpleRank: 'var(--purple-accent)',
+            slateRank: 'var(--text-muted)',
+            streamCard: '#121722',
+            streamElevated: '#171e2c',
+            streamInner: '#0d1117',
+            streamBorder: '#222b3d',
+            termGreen: '#22c55e',
+            liveRed: '#ef4444',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-theme="leonida" class="telemetry-grid flex items-center justify-center select-none">
+
+  <!-- GTA VI Background Slideshow -->
+  <div id="gtaBgSlideshow" aria-hidden="true">
+    <div id="gtaBgSlideA" class="gta-bg-slide is-active"></div>
+    <div id="gtaBgSlideB" class="gta-bg-slide"></div>
+    <div class="gta-bg-vignette"></div>
+  </div>
+
+  <!-- 1920x1080 Broadcast Stage -->
+  <div id="stage" class="flex flex-col justify-between bg-bgBase/30 border border-borderSubtle/80 shadow-2xl overflow-hidden relative">
+
+    <!-- Scene Splash Transition -->
+    <div id="sceneSplashOverlay" class="scene-splash pointer-events-none opacity-0" aria-hidden="true">
+      <div class="scene-splash-bg"></div>
+      <div class="relative z-10 flex flex-col items-center text-center px-8">
+        <div class="text-sm font-mono font-extrabold tracking-[0.35em] text-tealRank uppercase mb-2">
+          KAZUTO KIRIGAYA · PORTWATCH VI
+        </div>
+        <div class="text-[90px] font-black leading-none tracking-tighter text-white drop-shadow-[0_8px_32px_rgba(0,0,0,0.9)]">
+          GRAND THEFT AUTO <span class="bg-gradient-to-r from-goldRank via-tealRank to-purpleRank bg-clip-text text-transparent">VI</span>
+        </div>
+        <div id="splashSceneLabel" class="mt-4 px-6 py-1.5 rounded-full bg-cardDark/95 border border-tealRank/60 text-xl font-mono font-black tracking-[0.25em] text-white uppercase shadow-xl">
+          DASHBOARD
+        </div>
+      </div>
+    </div>
+
+    <!-- New PR Pop-Up Banner -->
+    <div id="prToastBanner" class="pr-toast hidden">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-0.5 rounded bg-termGreen/20 text-termGreen border border-termGreen/50 font-mono font-extrabold text-xs uppercase">
+          NEW PULL REQUEST
+        </span>
+        <span id="prToastRepo" class="font-mono font-bold text-sm text-tealRank">trustno1-coder/VIctory-NVIDIA</span>
+        <span id="prToastTitle" class="text-base font-bold text-white truncate max-w-[460px]">Shader cache optimization</span>
+      </div>
+    </div>
+
+    <!-- TOP BAR -->
+    <header class="h-[72px] shrink-0 px-5 bg-cardDark/85 backdrop-blur-md border-b border-borderSubtle flex items-center justify-between gap-4 z-20">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="relative shrink-0">
+          <img
+            id="operatorProfileAvatar"
+            src="./kirito.png"
+            alt="Kazuto Kirigaya"
+            title="Click to change profile avatar"
+            class="w-12 h-12 rounded-full object-cover border-2 border-liveRed bg-streamInner cursor-pointer"
+          >
+          <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-termGreen border-2 border-cardDark"></span>
+          <input id="avatarFileInput" type="file" accept="image/*" class="hidden">
+        </div>
+
+        <div class="leading-tight min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-gradient-to-r from-purpleRank to-tealRank text-bgBase font-black text-xs uppercase">GTA VI</span>
+            <h1 class="text-2xl font-black tracking-tight text-white uppercase">PC PORT RACE</h1>
+            <span class="px-2 py-0.5 rounded-full bg-liveRed/20 border border-liveRed/50 text-xs font-mono font-extrabold text-liveRed flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-liveRed animate-ping"></span>
+              LIVE 24/7
+            </span>
+          </div>
+          <p class="text-xs font-mono tracking-wider text-slateRank uppercase mt-0.5 truncate">
+            WHO RUNS IT ON PC FIRST? · <span class="text-white font-bold">KAZUTO KIRIGAYA</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Center Clock + Scene Pills -->
+      <div class="flex items-center gap-4 bg-bgBase/90 border border-borderSubtle rounded-xl px-4 py-1 shrink-0">
+        <div class="text-center">
+          <div id="liveUtcClock" class="text-2xl font-mono font-black tracking-wider text-white leading-none">00:00:00</div>
+          <div id="liveUtcDate" class="text-[11px] font-mono font-bold tracking-widest text-tealRank uppercase mt-0.5">UTC · NOV 28, 2026</div>
+        </div>
+
+        <div class="h-8 w-px bg-borderSubtle"></div>
+
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-1" id="sceneNavPills">
+            <button type="button" data-scene-idx="0" class="scene-pill px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-tealRank text-bgBase cursor-pointer">1 RELEASED</button>
+            <button type="button" data-scene-idx="1" class="scene-pill px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-cardElevated text-slateRank hover:text-white cursor-pointer">2 RACE</button>
+            <button type="button" data-scene-idx="2" class="scene-pill px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-cardElevated text-slateRank hover:text-white cursor-pointer">3 VOTE &amp; CHAT</button>
+            <button type="button" data-scene-idx="3" class="scene-pill px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-cardElevated text-slateRank hover:text-white cursor-pointer">4 GITHUB</button>
+            <button type="button" data-scene-idx="4" class="scene-pill px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-cardElevated text-slateRank hover:text-white cursor-pointer">5 SPOTLIGHT</button>
+          </div>
+          <div class="w-full h-1.5 bg-streamInner rounded-full overflow-hidden">
+            <div id="sceneRotateProgress" class="h-full bg-gradient-to-r from-tealRank via-purpleRank to-goldRank transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Timers & Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="px-3 py-1 rounded-lg bg-bgBase/90 border border-goldRank/40 text-right font-mono">
+          <div class="text-[10px] font-bold tracking-wider text-goldRank uppercase">SINCE RELEASE</div>
+          <div id="eyeOutForCountdown" class="text-sm font-black text-white">00d 00h 00m</div>
+        </div>
+
+        <div class="px-3 py-1 rounded-lg bg-bgBase/90 border border-tealRank/40 text-center font-mono min-w-[78px]">
+          <div class="text-[10px] font-bold tracking-wider text-tealRank uppercase">NEXT SCAN</div>
+          <div id="nextScanCountdown" class="text-sm font-black text-white">0:45</div>
+        </div>
+
+        <button id="toggleAutoRotateBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-bgBase/90 border border-borderSubtle text-xs font-mono font-bold text-termGreen cursor-pointer">AUTO: ON</button>
+        <button id="forceSyncBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-bgBase/90 hover:bg-cardElevated border border-borderSubtle text-xs font-mono font-bold text-tealRank cursor-pointer">SYNC</button>
+        <button id="openConfigBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-purpleRank hover:brightness-110 text-white text-xs font-mono font-bold cursor-pointer">YT / API</button>
+
+        <div class="inline-flex items-center rounded-full bg-bgBase/90 border border-borderSubtle p-0.5 text-xs font-mono">
+          <button type="button" data-theme-choice="leonida" class="theme-btn px-2 py-0.5 rounded-full font-bold bg-gradient-to-r from-tealRank to-goldRank text-bgBase cursor-pointer">VI</button>
+          <button type="button" data-theme-choice="vice" class="theme-btn px-2 py-0.5 rounded-full font-semibold text-slateRank hover:text-white cursor-pointer">VICE</button>
+          <button type="button" data-theme-choice="dark" class="theme-btn px-2 py-0.5 rounded-full font-semibold text-slateRank hover:text-white cursor-pointer">DARK</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN 5-VIEW STAGE -->
+    <main class="flex-1 min-h-0 p-3.5 relative z-10 overflow-hidden">
+
+      <!-- VIEW 1: EXECUTABLE RELEASED ELAPSED TIMER & LATEST UPDATES -->
+      <section id="view-0" class="broadcast-view grid grid-cols-12 gap-3.5 h-full">
+        <div class="col-span-7 bg-streamCard/85 backdrop-blur-md border border-termGreen/45 rounded-2xl p-5 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded bg-termGreen/20 border border-termGreen/50 text-xs font-mono font-extrabold text-termGreen uppercase flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-goldRank"></span>
+                EXECUTABLE RELEASED
+              </span>
+              <span id="forecastConfidenceBadge" class="text-xs font-mono text-streamMuted">PORTWATCH · ELAPSED TIME</span>
+            </div>
+            <h2 class="text-4xl font-black text-white uppercase mt-3">TIME SINCE EXECUTABLE RELEASE</h2>
+          </div>
+
+          <div class="grid grid-cols-4 gap-3.5 my-2">
+            <div class="bg-streamInner/95 border border-streamBorder rounded-2xl p-4 text-center">
+              <div id="fcDays" class="text-[72px] font-mono font-black leading-none text-white">00</div>
+              <div class="text-sm font-mono font-bold tracking-widest text-tealRank uppercase mt-2">DAYS</div>
+            </div>
+            <div class="bg-streamInner/95 border border-streamBorder rounded-2xl p-4 text-center">
+              <div id="fcHours" class="text-[72px] font-mono font-black leading-none text-white">00</div>
+              <div class="text-sm font-mono font-bold tracking-widest text-tealRank uppercase mt-2">HOURS</div>
+            </div>
+            <div class="bg-streamInner/95 border border-streamBorder rounded-2xl p-4 text-center">
+              <div id="fcMins" class="text-[72px] font-mono font-black leading-none text-white">00</div>
+              <div class="text-sm font-mono font-bold tracking-widest text-goldRank uppercase mt-2">MIN</div>
+            </div>
+            <div class="bg-streamInner/95 border border-streamBorder rounded-2xl p-4 text-center">
+              <div id="fcSecs" class="text-[72px] font-mono font-black leading-none text-goldRank">00</div>
+              <div class="text-sm font-mono font-bold tracking-widest text-goldRank uppercase mt-2">SEC</div>
+            </div>
+          </div>
+
+          <div class="bg-streamInner/95 border border-streamBorder rounded-xl px-4 py-3 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-mono font-bold text-streamMuted uppercase">STATUS</div>
+              <div id="fcTargetDateText" class="text-base font-mono font-black text-white mt-0.5">
+                Time since release. Projects can now try to boot the real thing.
+              </div>
+            </div>
+            <div class="text-right font-mono shrink-0 ml-3">
+              <div class="text-xs text-streamMuted uppercase">OUT SINCE</div>
+              <div id="fcVelocityText" class="text-xs font-bold text-termGreen">Mon, Nov 23, 08:06 PM GMT+5:30</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-streamInner/95 border border-termGreen/40 rounded-xl p-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded bg-termGreen/20 text-termGreen border border-termGreen/50 flex items-center justify-center font-bold text-sm shrink-0">✓</span>
+              <div>
+                <div class="text-sm font-black text-white uppercase">RECOGNISABLE PICTURE</div>
+                <div class="text-xs font-mono text-termGreen">CONFIRMED</div>
+              </div>
+            </div>
+            <div class="bg-streamInner/95 border border-termGreen/40 rounded-xl p-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded bg-termGreen/20 text-termGreen border border-termGreen/50 flex items-center justify-center font-bold text-sm shrink-0">✓</span>
+              <div>
+                <div class="text-sm font-black text-white uppercase">IN-GAME WITH CONTROL</div>
+                <div class="text-xs font-mono text-termGreen">CONFIRMED</div>
+              </div>
+            </div>
+            <div class="bg-streamInner/95 border border-goldRank/40 rounded-xl p-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded bg-goldRank/20 text-goldRank border border-goldRank/50 flex items-center justify-center font-bold text-sm shrink-0">●</span>
+              <div>
+                <div class="text-sm font-black text-white uppercase">PLAYABLE (20 FPS)</div>
+                <div id="fcPlayableSub" class="text-xs font-mono text-goldRank">BEST NOW: 22 FPS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-5 bg-streamCard/85 backdrop-blur-md border border-streamBorder rounded-2xl p-4 flex flex-col min-h-0 shadow-xl">
+          <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-streamBorder shrink-0">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-tealRank animate-pulse"></span>
+              <h3 class="text-lg font-black tracking-wider text-white uppercase">LATEST UPDATES</h3>
+            </div>
+            <span class="text-xs font-mono text-tealRank bg-streamInner px-2.5 py-0.5 rounded border border-streamBorder">GTA6RECOMP · PORTWATCH</span>
+          </div>
+          <div id="view1UpdatesList" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: MAIN RACE DASHBOARD -->
+      <section id="view-1" class="broadcast-view hidden grid grid-cols-12 gap-3.5 h-full">
+        <div class="col-span-8 flex flex-col gap-3 min-h-0">
+          <div class="bg-streamCard/85 backdrop-blur-md border border-streamBorder rounded-2xl p-4 shrink-0 shadow-xl">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded bg-goldRank text-bgBase font-mono font-black text-xs uppercase">#1 CLOSEST TO PLAYABLE</span>
+                  <span class="text-xs font-mono text-streamMuted uppercase">SCORES · PORTWATCH-VI.XYZ</span>
+                </div>
+                <div class="flex items-baseline gap-4 mt-1">
+                  <span id="dashLeaderScore" class="text-[56px] font-mono font-black leading-none bg-gradient-to-r from-goldRank via-tealRank to-purpleRank bg-clip-text text-transparent">91.3%</span>
+                  <div>
+                    <div id="dashLeaderName" class="text-3xl font-black text-white leading-tight">Belobug</div>
+                    <div id="dashLeaderMeta" class="text-sm font-mono text-tealRank">22 FPS · Stage: Playable · Verified</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 font-mono shrink-0">
+                <div class="bg-streamInner border border-streamBorder rounded-xl px-3.5 py-2">
+                  <div class="text-[11px] text-streamMuted uppercase">FURTHEST STAGE</div>
+                  <div id="dashFurthestStage" class="text-sm font-extrabold text-white">Playable</div>
+                </div>
+                <div class="bg-streamInner border border-streamBorder rounded-xl px-3.5 py-2">
+                  <div class="text-[11px] text-streamMuted uppercase">TOP-3 AVERAGE</div>
+                  <div id="dashTop3Avg" class="text-sm font-extrabold text-tealRank">90.0%</div>
+                </div>
+                <div class="bg-streamInner border border-streamBorder rounded-xl px-3.5 py-2">
+                  <div class="text-[11px] text-streamMuted uppercase">BOOTING BUILDS</div>
+                  <div id="dashBootRatio" class="text-sm font-extrabold text-termGreen">8 / 12</div>
+                </div>
+                <div class="bg-streamInner border border-streamBorder rounded-xl px-3.5 py-2">
+                  <div class="text-[11px] text-streamMuted uppercase">EFFORTS TRACKED</div>
+                  <div id="dashEffortsCount" class="text-sm font-extrabold text-goldRank">12</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-2.5 pt-2 border-t border-streamBorder/80">
+              <div class="w-full h-2.5 rounded-full bg-streamInner border border-streamBorder overflow-hidden">
+                <div id="dashProgressBar" class="h-full rounded-full bg-gradient-to-r from-purpleRank via-tealRank to-goldRank transition-all duration-500" style="width: 91.3%"></div>
+              </div>
+              <div class="flex items-center justify-between text-xs font-mono text-streamMuted mt-1">
+                <span>Exe runs (10%)</span>
+                <span>First frame (20%)</span>
+                <span>Main menu (30%)</span>
+                <span>In-game (40%)</span>
+                <span>Playable (50%+)</span>
+                <span class="text-white font-bold">Complete (100%)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex-1 min-h-0 bg-streamCard/85 backdrop-blur-md border border-streamBorder rounded-2xl p-3.5 flex flex-col shadow-xl">
+            <div class="flex items-center justify-between pb-2 mb-2 border-b border-streamBorder shrink-0">
+              <div class="flex items-center gap-2.5">
+                <span class="text-base font-black tracking-wider text-white uppercase">THE RACE</span>
+                <span class="text-xs font-mono text-streamMuted uppercase">SCORES · PORTWATCH-VI.XYZ</span>
+              </div>
+              <div class="inline-flex rounded-lg bg-streamInner border border-streamBorder p-0.5 text-xs font-mono">
+                <button id="filterAllBtn" type="button" class="px-3 py-0.5 rounded bg-purpleRank text-white font-bold cursor-pointer">ALL</button>
+                <button id="filterPublicBtn" type="button" class="px-3 py-0.5 rounded text-streamMuted hover:text-white cursor-pointer">OPEN SOURCE</button>
+              </div>
+            </div>
+            <div id="raceLeaderboardRows" class="flex-1 overflow-y-auto space-y-1.5 pr-1"></div>
+          </div>
+        </div>
+
+        <div class="col-span-4 flex flex-col gap-3 min-h-0">
+          <div class="bg-streamCard/85 backdrop-blur-md border border-termGreen/45 rounded-2xl p-4 shrink-0 shadow-xl">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-extrabold text-termGreen uppercase tracking-wider">TIME SINCE RELEASE</span>
+              <span class="text-xs font-mono text-streamMuted">NOV 23 · 20:06 GMT+5:30</span>
+            </div>
+            <div id="dashEtaCompact" class="text-3xl font-mono font-black text-white mt-1">00d 00h 00m 00s</div>
+            <div class="text-xs font-mono text-streamMuted mt-0.5">Executable released · Live boot race</div>
+          </div>
+
+          <div class="bg-streamCard/85 backdrop-blur-md border border-purpleRank/50 rounded-2xl p-4 shrink-0 shadow-xl">
+            <div class="flex items-center justify-between mb-1">
+              <span class="px-2 py-0.5 rounded bg-purpleRank/20 border border-purpleRank/40 text-xs font-mono font-extrabold text-purpleRank uppercase">JUST MERGED</span>
+              <span id="justMergedTime" class="text-xs font-mono text-streamMuted">LIVE</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="justMergedPrNum" class="text-xl font-mono font-black text-tealRank">#880</span>
+              <h4 id="justMergedTitle" class="text-sm font-bold text-white truncate">Shader statistics &amp; dump work</h4>
+            </div>
+            <div id="justMergedRepo" class="text-xs font-mono text-streamMuted mt-1 truncate">trustno1-coder/VIctory-NVIDIA · MERGED</div>
+          </div>
+
+          <div class="flex-1 min-h-0 bg-streamCard/85 backdrop-blur-md border border-streamBorder rounded-2xl p-4 flex flex-col justify-between shadow-xl">
+            <div class="flex items-center justify-between border-b border-streamBorder pb-1.5 shrink-0">
+              <span class="text-sm font-black text-white uppercase">WHO GETS THERE FIRST?</span>
+              <span class="text-xs font-mono text-tealRank">CHAT VOTE</span>
+            </div>
+            <div id="miniPollList" class="flex-1 overflow-y-auto space-y-2 my-2 pr-1"></div>
+            <div class="text-xs font-mono text-streamMuted flex items-center justify-between border-t border-streamBorder pt-1.5 shrink-0">
+              <span id="miniPollTotal">0 VOTES CAST</span>
+              <span class="text-goldRank">!belobug · !cgbj · !nvidia</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: CHAT VOTE, TOP PREDICTORS & LIVE CHAT -->
+      <section id="view-2" class="broadcast-view hidden grid grid-cols-12 gap-3.5 h-full">
+        <div class="col-span-5 bg-streamCard/85 backdrop-blur-md border border-streamBorder rounded-2xl p-4 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded bg-tealRank/20 border border-tealRank/40 text-xs font-mono font-extrabold text-tealRank uppercase">LIVE CHAT VOTE</span>
+              <span id="voteViewerCountBadge" class="text-xs font-mono text-streamMuted">0 voters · Live stream</span>
+            </div>
+            <h2 class="text-2xl font-black text-white uppercase mt-2">WHO GETS GTA 6 ON PC FIRST?</h2>
+            <p class="text-xs font-mono text-streamMuted mt-0.5">Type contender command in YouTube Live Chat to vote.</p>
+          </div>
+
+          <div id="fullVoteBarsList" class="flex-1 overflow-y-auto space-y-2 my-2.5 pr-1"></div>
+
+          <div class="bg-streamInner border border-streamBorder rounded-xl p-2.5 font-mono text-xs flex flex-wrap gap-x-3.5 gap-y-1">
+            <span class="text-goldRank font-bold uppercase w-full">CHAT COMMANDS:</span>
+            <span><strong class="text-tealRank">!belobug</strong></span>
+            <span><strong class="text-tealRank">!cgbj</strong></span>
+            <span><strong class="text-tealRank">!nvidia</strong></span>
+            <span><strong class="text-tealRank">!victory</strong></span>
+            <span><strong class="text-tealRank">!xcl</strong></span>
+            <span><strong class="text-purpleRank">!eta</strong></span>
+            <span><strong class="text-purpleRank">!leader</strong></span>
+            <span><strong class="text-purpleRank">!fps</strong></span>
+          </div>
+        </div>
+
+        <div class="col-span-3 bg-streamCard/85 backdrop-blur-md border border-streamBorder rounded-2xl p-4 flex flex-col shadow-xl">
+          <div class="border-b border-streamBorder pb-2 mb-2.5 shrink-0">
+            <h3 class="text-base font-black text-white uppercase tracking-wider">TOP PREDICTORS THIS WEEK</h3>
+            <p class="text-xs font-mono text-streamMuted">Points · Resets Monday</p>
+          </div>
+          <div id="topPredictorsList" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
+        </div>
+
+        <div class="col-span-4 bg-streamCard/85 backdrop-blur-md border border-liveRed/40 rounded-2xl p-4 flex flex-col shadow-xl">
+          <div class="flex items-center justify-between border-b border-streamBorder pb-2 mb-2.5 shrink-0">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-liveRed animate-ping"></span>
+              <h3 class="text-base font-black text-white uppercase tracking-wider">LIVE CHAT</h3>
+            </div>
+            <span id="ytChatStatusBadge" class="text-xs font-mono px-2 py-0.5 rounded bg-streamInner border border-streamBorder text-streamMuted">ASK !ETA !LEADER !FPS</span>
+          </div>
+
+          <div id="liveChatMessagesBox" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
+
+          <form id="testChatForm" class="mt-2.5 pt-2 border-t border-streamBorder flex gap-2 shrink-0">
+            <input id="testChatInput" type="text" placeholder="Test command (!belobug, !cgbj, !eta, !fps)..." class="flex-1 bg-streamInner border border-streamBorder rounded-lg px-3 py-1.5 text-sm font-mono text-white focus:outline-none focus:border-tealRank">
+            <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-tealRank text-bgBase font-mono font-bold text-xs cursor-pointer">SEND</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW 4: LIVE ON GITHUB -->
+      <section id="view-3" class="broadcast-view hidden flex flex-col gap-3 h-full">
+        <div id="githubRepoCardsRow" class="grid grid-cols-6 gap-2.5 shrink-0"></div>
+
+        <div class="flex-1 min-h-0 bg-streamCard/85 backdrop-blur-md border border-streamBorder rounded-2xl p-4 flex flex-col shadow-xl">
+          <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-streamBorder shrink-0">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-termGreen animate-pulse"></span>
+              <h3 class="text-xl font-black text-white uppercase tracking-wider">LIVE ON GITHUB · PULL REQUESTS</h3>
+            </div>
+            <span id="githubSyncMeta" class="text-sm font-mono text-tealRank">GITHUB REST API · LIVE TRACKING</span>
+          </div>
+
+          <div id="githubPrGrid" class="flex-1 overflow-y-auto grid grid-cols-2 gap-3 pr-1"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: PROJECT SPOTLIGHT + GTA ARTWORK -->
+      <section id="view-4" class="broadcast-view hidden grid grid-cols-12 gap-3.5 h-full">
+        <div class="col-span-8 flex flex-col justify-between gap-3 min-h-0">
+          <div class="grid grid-cols-12 gap-3 flex-1 min-h-0">
+            <div class="col-span-5 bg-streamCard/85 backdrop-blur-md border border-goldRank/50 rounded-2xl p-4 flex flex-col justify-between shadow-xl">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span id="spotRankBadge" class="px-2.5 py-0.5 rounded bg-goldRank text-bgBase font-mono font-black text-xs uppercase">#1 IN THE RACE</span>
+                  <button id="nextSpotlightProjectBtn" type="button" class="px-2.5 py-0.5 rounded bg-streamInner hover:bg-streamElevated border border-streamBorder text-xs font-mono text-tealRank cursor-pointer">NEXT →</button>
+                </div>
+                <h2 id="spotProjectName" class="text-4xl font-black text-white mt-2">Belobug</h2>
+                <div id="spotProjectRepo" class="text-xs font-mono text-tealRank mt-0.5 truncate">github.com/Belobug/VIctory-Belobug-AMD</div>
+                <p id="spotProjectSummary" class="text-sm text-gray-200 leading-relaxed mt-3"></p>
+              </div>
+
+              <div class="bg-streamInner border border-streamBorder rounded-xl p-3.5 flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-mono text-streamMuted uppercase">PLAYABLE SCORE</div>
+                  <div id="spotProjectScore" class="text-5xl font-mono font-black text-goldRank">91.3%</div>
+                  <div id="spotProjectMilestone" class="text-xs font-mono text-termGreen uppercase mt-0.5">STAGE: PLAYABLE</div>
+                </div>
+                <div class="space-y-1 text-right font-mono text-xs">
+                  <div>FPS: <strong id="spotStatFps" class="text-white text-sm">22 FPS</strong></div>
+                  <div>RENDER: <strong id="spotStatRender" class="text-tealRank">NEAR CONSOLE</strong></div>
+                  <div>STORY: <strong id="spotStatStory" class="text-purpleRank">HALF STORY</strong></div>
+                  <div>STARS: <strong id="spotStatStars" class="text-goldRank">1,840</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-span-7 grid grid-rows-2 gap-3 min-h-0">
+              <div class="bg-streamCard/85 backdrop-blur-md border border-termGreen/45 rounded-2xl p-4 flex flex-col min-h-0 shadow-xl">
+                <h3 class="text-sm font-black text-termGreen uppercase tracking-wider pb-1.5 mb-2 border-b border-streamBorder shrink-0">WHAT WORKS</h3>
+                <ul id="spotWorksList" class="flex-1 overflow-y-auto space-y-1.5 text-sm text-gray-100 pr-1"></ul>
+              </div>
+              <div class="bg-streamCard/85 backdrop-blur-md border border-liveRed/45 rounded-2xl p-4 flex flex-col min-h-0 shadow-xl">
+                <h3 class="text-sm font-black text-liveRed uppercase tracking-wider pb-1.5 mb-2 border-b border-streamBorder shrink-0">WHAT'S BLOCKING</h3>
+                <ul id="spotBlockersList" class="flex-1 overflow-y-auto space-y-1.5 text-sm text-gray-100 pr-1"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="h-[78px] shrink-0 bg-streamCard/85 backdrop-blur-md border border-streamBorder rounded-2xl px-4 py-2.5 flex items-center justify-between gap-4">
+            <div class="shrink-0">
+              <div class="text-[10px] font-mono font-bold text-purpleRank uppercase">PROJECT SPOTLIGHT</div>
+              <div class="text-sm font-black text-white uppercase">ROAD TO PLAYABLE</div>
+            </div>
+            <div id="spotTimelineSteps" class="flex-1 grid grid-cols-6 gap-2 font-mono text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: Full-Height GTA VI Showcase Card -->
+        <div class="col-span-4 rounded-2xl overflow-hidden border border-borderSubtle relative shadow-2xl bg-cardDark/60">
+          <img id="spotlightArtworkImg" src="./gta5.jpg" alt="Grand Theft Auto VI Leonida" class="w-full h-full object-cover object-top">
+          <div class="spotlight-art-fade"></div>
+          <div class="relative z-10 h-full p-5 flex flex-col justify-end">
+            <span class="px-2.5 py-0.5 rounded bg-bgBase/80 border border-tealRank/50 text-xs font-mono font-bold text-tealRank uppercase w-fit">
+              LEONIDA · PC PORT TELEMETRY
+            </span>
+            <div class="text-3xl font-black text-white uppercase mt-1.5">KAZUTO KIRIGAYA</div>
+            <div class="text-xs font-mono text-gray-200">24/7 Community Build &amp; GitHub Tracker</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM BAR: TICKER + SUB GOAL + LIKE GOAL + SAFETY -->
+    <footer class="h-[46px] shrink-0 bg-cardDark/95 border-t border-borderSubtle flex items-center justify-between overflow-hidden z-20">
+      <div class="flex items-center flex-1 min-w-0 h-full overflow-hidden">
+        <div class="px-3.5 h-full bg-gradient-to-r from-goldRank to-tealRank text-bgBase font-mono font-black text-xs flex items-center shrink-0 uppercase">
+          LATEST
+        </div>
+        <div class="flex-1 overflow-hidden relative">
+          <div id="tickerTrack" class="animate-ticker font-mono text-xs text-gray-100 items-center"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 px-3.5 h-full bg-bgBase/90 border-l border-borderSubtle shrink-0">
+        <!-- Subscriber Goal -->
+        <div class="flex items-center gap-2 font-mono">
+          <div class="text-right leading-none">
+            <div class="text-[10px] font-bold text-tealRank uppercase">SUB GOAL</div>
+            <div id="subGoalNumbers" class="text-xs font-black text-white mt-0.5">-- / 500</div>
+          </div>
+          <div class="w-20 h-2.5 bg-streamInner rounded-full overflow-hidden border border-streamBorder">
+            <div id="subGoalBar" class="h-full bg-gradient-to-r from-liveRed via-purpleRank to-tealRank transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="subGoalPercent" class="text-xs font-bold text-goldRank">0%</span>
+        </div>
+
+        <div class="h-5 w-px bg-borderSubtle"></div>
+
+        <!-- Like Goal -->
+        <div class="flex items-center gap-2 font-mono">
+          <div class="text-right leading-none">
+            <div class="text-[10px] font-bold text-goldRank uppercase">LIKE GOAL</div>
+            <div id="likeGoalNumbers" class="text-xs font-black text-white mt-0.5">-- / 200</div>
+          </div>
+          <div class="w-20 h-2.5 bg-streamInner rounded-full overflow-hidden border border-streamBorder">
+            <div id="likeGoalBar" class="h-full bg-gradient-to-r from-goldRank via-tealRank to-purpleRank transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="likeGoalPercent" class="text-xs font-bold text-tealRank">0%</span>
+        </div>
+
+        <div class="h-5 w-px bg-borderSubtle"></div>
+
+        <div class="flex items-center gap-1.5 text-xs font-mono text-streamMuted">
+          <span class="px-1.5 py-0.5 rounded bg-liveRed/20 border border-liveRed/40 text-liveRed font-extrabold text-[11px]">SAFETY</span>
+          <span>No game downloads</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="configModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-cardDark border border-borderSubtle rounded-2xl p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
+        <div>
+          <h3 class="text-lg font-black text-white uppercase">YouTube Live &amp; Telemetry Settings</h3>
+          <p class="text-xs text-slateRank">Connect YouTube Data API v3 for live subscriber count, live likes, live chat, and chat voting.</p>
+        </div>
+        <button id="closeConfigBtn" type="button" class="w-8 h-8 rounded-lg bg-bgBase hover:bg-cardElevated border border-borderSubtle text-gray-300 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="col-span-2">
+          <label for="ytApiKeyInput" class="block text-xs font-mono text-tealRank mb-1">YouTube Data API v3 Key</label>
+          <input id="ytApiKeyInput" type="password" placeholder="AIzaSy..." class="w-full bg-bgBase border border-borderSubtle rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-tealRank">
+        </div>
+        <div>
+          <label for="ytChannelInput" class="block text-xs font-mono text-slateRank mb-1">Channel @Handle or UC ID</label>
+          <input id="ytChannelInput" type="text" placeholder="@KirasTerritory or UC..." class="w-full bg-bgBase border border-borderSubtle rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-tealRank">
+        </div>
+        <div>
+          <label for="ytVideoIdInput" class="block text-xs font-mono text-slateRank mb-1">Active Live Stream Video ID</label>
+          <input id="ytVideoIdInput" type="text" placeholder="11-char YouTube Video ID" class="w-full bg-bgBase border border-borderSubtle rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-tealRank">
+        </div>
+        <div>
+          <label for="ytSubGoalInput" class="block text-xs font-mono text-slateRank mb-1">Subscriber Goal</label>
+          <input id="ytSubGoalInput" type="number" value="500" min="1" class="w-full bg-bgBase border border-borderSubtle rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-tealRank">
+        </div>
+        <div>
+          <label for="ytLikeGoalInput" class="block text-xs font-mono text-goldRank mb-1">Like Goal</label>
+          <input id="ytLikeGoalInput" type="number" value="200" min="1" class="w-full bg-bgBase border border-borderSubtle rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-goldRank">
+        </div>
+        <div>
+          <label for="ghTokenInput" class="block text-xs font-mono text-slateRank mb-1">GitHub Token (Optional)</label>
+          <input id="ghTokenInput" type="password" placeholder="ghp_..." class="w-full bg-bgBase border border-borderSubtle rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-tealRank">
+        </div>
+        <div class="col-span-2">
+          <label for="customJsonInput" class="block text-xs font-mono text-slateRank mb-1">PortWatch JSON URL Override (Optional)</label>
+          <input id="customJsonInput" type="url" placeholder="https://portwatch-vi.xyz/data/tracker.json" class="w-full bg-bgBase border border-borderSubtle rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-tealRank">
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <span id="modalStatusMsg" class="text-xs font-mono text-tealRank">Ready.</span>
+        <div class="flex gap-2">
+          <button id="resetVotesBtn" type="button" class="px-3 py-2 rounded-lg bg-liveRed/20 border border-liveRed/40 text-liveRed font-mono font-bold text-xs cursor-pointer">Reset Votes</button>
+          <button id="saveSettingsBtn" type="button" class="px-5 py-2 rounded-lg bg-tealRank text-bgBase font-mono font-black text-xs cursor-pointer">Save &amp; Sync All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVATAR MODAL -->
+  <div id="avatarModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-cardDark border border-borderSubtle rounded-2xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
+        <h3 class="text-base font-bold text-white">Change Operator Avatar</h3>
+        <button id="closeAvatarModalBtn" type="button" class="w-8 h-8 rounded-lg bg-bgBase hover:bg-cardElevated border border-borderSubtle text-gray-300 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div class="flex items-center gap-4 bg-bgBase/80 border border-borderSubtle rounded-xl p-3">
+        <img id="avatarPreviewImg" src="./kirito.png" alt="Kazuto Kirigaya" class="w-16 h-16 rounded-full object-cover border-2 border-liveRed shrink-0 bg-streamInner">
+        <div class="space-y-2 flex-1 min-w-0">
+          <button id="pickAvatarFileBtn" type="button" class="w-full px-3 py-1.5 rounded-lg bg-purpleRank text-white font-mono font-bold text-xs cursor-pointer">Upload Image File</button>
+          <button id="resetAvatarBtn" type="button" class="w-full px-3 py-1.5 rounded-lg bg-cardElevated text-slateRank hover:text-white font-mono text-xs cursor-pointer">Reset Default</button>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <input id="customAvatarUrlInput" type="text" placeholder="./kirito.png or https://..." class="flex-1 bg-bgBase border border-borderSubtle rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-tealRank">
+        <button id="applyAvatarUrlBtn" type="button" class="px-4 py-2 rounded-lg bg-tealRank text-bgBase font-mono font-bold text-xs cursor-pointer">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
